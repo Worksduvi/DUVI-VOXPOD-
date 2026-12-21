@@ -1,0 +1,8 @@
+{
+  "name": "DuviVox & DuviPod Pro Studio",
+  "description": "A professional AI-driven audio suite for high-fidelity voice generation, long-form podcast intelligence, and ambient mixing.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": []
+}

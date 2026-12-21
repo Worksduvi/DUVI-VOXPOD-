@@ -1,0 +1,29 @@
+# Estado del Proyecto: DuviVox & DuviPod Pro Studio (JAMKAI v2.6.0-stable)
+
+## 1. Stack y Dependencias
+- React 19.2.3, TypeScript 5.8.2, Vite 6.2.0 (`base: './'` para GitHub Pages), Recharts 2.12.7, Lucide React 0.344.0.
+- Sin dependencias npm nuevas. Sin URLs de imágenes/audio de terceros.
+
+## 2. Arquitectura y Archivos Principales
+- **Identidad & PWA:** `/public/icon.svg`, `/public/pwa-192x192.png`, `/public/pwa-512x512.png`, `/public/pwa-maskable-512x512.png`, `/public/apple-touch-icon.png`, `/public/manifest.webmanifest`, `/public/sw.js`, `/.github/workflows/deploy.yml`, `/hooks/usePWAInstall.ts`, `/components/BrandLogo.tsx`, `/components/SplashScreen.tsx`, `/components/PWAInstallButton.tsx`, `/components/OfflineIndicator.tsx`.
+- **Persistencia & Servicios:** `/services/db.ts` (IndexedDB `jamkai_duvivox_db`: `kv`, `history`, `api_slots`, `memory`, `backups`), `/services/i18n.ts` (`es`/`en`/`zh`), `/services/hapticAssets.ts` + `/services/sound.ts` (3 sonidos hápticos WAV base64 ON/OFF, campana Pomodoro y mezclador ambiental offline Web Audio, export WAV), `/services/aiEngine.ts` (Multi-API real + OpenManus Local + fallback `local → openrouter → gemini → claude → openai`), `/services/gemini.ts` (TTS/Podcast/Translate/FactCheck sin `process.env`).
+- **UI & Ajustes:** `/index.css` (dark/light + 3 temas: `indigo`, `emerald`, `amber` + botón rueda arcoíris), `/components/SettingsPanel.tsx`, `/components/ApiManagerPanel.tsx`, `/components/OpenManusPanel.tsx`, `/components/LegalModal.tsx`, `/components/ToastContainer.tsx`, `/components/TopBar.tsx`, `/components/Sidebar.tsx` (incluye barra inferior móvil), `/components/AudioPlayer.tsx`, `/components/AtmosMixer.tsx`, `/components/PodcastStudio.tsx`, `/components/Stats.tsx`.
+
+## 3. Correcciones Aplicadas
+- Eliminado `importmap` React 18 en conflicto y creado `/index.css` faltante (antes 404).
+- Eliminados `window.alert` (sustituidos por Toasts y modales) y llamadas externas de audio (Mixkit/SoundHelix).
+- Corregido `AudioPlayer` (waveform real determinista, cierre de `AudioContext`, botones Reiniciar/Mute/WAV funcionales).
+- Corregido `Stats` (métricas reales desde IndexedDB en vez de datos fijos).
+- Corregido `services/gemini.ts` (eliminado crash `process is not defined` en navegador).
+- Añadida navegación móvil responsive (`<nav>` inferior en pantallas `< lg`).
+
+## 4. Expansión v2.6 (UI, Local IA, Manual y Suite Pro)
+- **Identidad visual:** `BrandLogo.tsx` (ecualizador animado en bucle + halo luminoso en hover), `HeaderBanner.tsx` (cabecera rectangular con ondas/ecualizador SVG offline + botón ocular persistido en `AppSettings.showHeaderBanner`), `Sidebar.tsx` (menú inferior 60% opacidad).
+- **TopBar & i18n:** Eliminados textos `"Iniciar"` e `"IndexedDB"`; añadidos botones de modo oscuro/claro e selector de idioma (`es`/`en`/`zh`) junto al Pomodoro; etiquetas de emociones y Pomodoro internacionalizadas.
+- **Manual, Hugging Face y Especialista:** `AppManualPanel.tsx` (6 páginas con paginación en Ajustes), catálogo compatible bajo demanda `HF_COMPATIBLE_MODELS` en `OpenManusPanel.tsx` (solo modelos de texto Ollama/LM Studio compatibles; aviso honesto de TTS), `services/specialistKnowledge.ts` + `StudioSpecialistChat.tsx` (chat especialista usando modelo local ligero con fallback offline y persistencia IndexedDB `duvivox_specialist_chat`).
+- **Expansión Pro (cumplimiento Google/copyright):** `VoxProToolkit.tsx` (telemetría WPM, 6 plantillas originales, marcadores extra, buscar/reemplazar, export `.TXT`), `PodcastStudio.tsx` (formatos, audiencia, ideas originales, export `.TXT`/`.MD`), `AtmosMixer.tsx` (5 presets, volumen maestro, temporizador de apagado en `services/sound.ts`).
+
+## 5. Rebrand DUVI VOXPOD & Fondo Marea
+- **Marca:** Renombrado visible a `DUVI VOXPOD` con subtítulo `JAMKAI STUDIO` (`services/i18n.ts`, `SplashScreen.tsx`, `BrandLogo.tsx`, `index.html`, `public/manifest.webmanifest`, `AppManualPanel.tsx`, `services/specialistKnowledge.ts`).
+- **Estética:** Degradado morado-a-negro (`index.css`), `AmbientWaveBackdrop.tsx` (ondas, fragmentos de ecualizador y partículas fluctuando suave), halo luminoso blanco/gris 40% en hover de botones.
+- **Utilidades extra:** Limpiador de formato y alerta de frases largas en `VoxProToolkit.tsx`; generador de Show Notes/capítulos + 3 ideas extra en `PodcastStudio.tsx`; distribución real VOX/Podcast y export CSV en `Stats.tsx`.

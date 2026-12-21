@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DuviVox Pro Studio Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1026"/>
+      <stop offset="55%" stop-color="#141842"/>
+      <stop offset="100%" stop-color="#08122e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="bar2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#818cf8" stroke-opacity="0.3" stroke-width="8"/>
+  <rect x="148" y="218" width="28" height="76" rx="14" fill="url(#bar1)"/>
+  <rect x="195" y="176" width="28" height="160" rx="14" fill="url(#bar1)"/>
+  <rect x="242" y="138" width="28" height="236" rx="14" fill="#ffffff"/>
+  <rect x="289" y="182" width="28" height="148" rx="14" fill="url(#bar2)"/>
+  <rect x="336" y="220" width="28" height="72" rx="14" fill="#a78bfa"/>
+  <circle cx="256" cy="108" r="11" fill="#38bdf8"/>
+</svg>
