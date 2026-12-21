@@ -27,3 +27,7 @@
 - **Marca:** Renombrado visible a `DUVI VOXPOD` con subtítulo `JAMKAI STUDIO` (`services/i18n.ts`, `SplashScreen.tsx`, `BrandLogo.tsx`, `index.html`, `public/manifest.webmanifest`, `AppManualPanel.tsx`, `services/specialistKnowledge.ts`).
 - **Estética:** Degradado morado-a-negro (`index.css`), `AmbientWaveBackdrop.tsx` (ondas, fragmentos de ecualizador y partículas fluctuando suave), halo luminoso blanco/gris 40% en hover de botones.
 - **Utilidades extra:** Limpiador de formato y alerta de frases largas en `VoxProToolkit.tsx`; generador de Show Notes/capítulos + 3 ideas extra en `PodcastStudio.tsx`; distribución real VOX/Podcast y export CSV en `Stats.tsx`.
+
+## 6. Fix CI GitHub & 3 Temas 3D
+- **Fix ERESOLVE React 19:** Actualizados `recharts` a `2.15.4` y `lucide-react` a `0.500.0` en `package.json` para compatibilidad nativa con `react@^19.2.3` en `npm install --no-audit --no-fund`.
+- **3 temas nuevos 3D (`index.css`, `types.ts`, `services/i18n.ts`, `components/SettingsPanel.tsx`, `App.tsx`):** `ocean` (Océano 3D), `crimson` (Rubí Carbón 3D) y `platinum` (Titanio Aura 3D) con degradados por capas, texturas micro-CSS 3D y soporte oscuro/claro.

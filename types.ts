@@ -15,7 +15,7 @@ export enum Emotion {
 }
 
 export type Language = 'es' | 'en' | 'zh';
-export type ThemeId = 'indigo' | 'emerald' | 'amber';
+export type ThemeId = 'indigo' | 'emerald' | 'amber' | 'ocean' | 'crimson' | 'platinum';
 export type HapticSoundId = 1 | 2 | 3;
 
 export type ApiProviderId =

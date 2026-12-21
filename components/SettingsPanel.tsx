@@ -254,7 +254,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
             </div>
           </div>
 
-          {/* 3 Themes */}
+          {/* 6 Themes (3 classic + 3 new 3D textured gradients) */}
           <div className="glass-panel rounded-3xl p-6 space-y-4">
             <div className="flex items-center gap-2">
               <Palette size={18} className="studio-accent-text" />
@@ -263,9 +263,12 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {(
                 [
-                  { id: 'indigo', label: t.themeIndigo, swatch: '#6366f1' },
-                  { id: 'emerald', label: t.themeEmerald, swatch: '#10b981' },
-                  { id: 'amber', label: t.themeAmber, swatch: '#f59e0b' },
+                  { id: 'indigo', label: t.themeIndigo, swatch: 'linear-gradient(135deg, #8b5cf6, #16092f)' },
+                  { id: 'emerald', label: t.themeEmerald, swatch: 'linear-gradient(135deg, #10b981, #041f18)' },
+                  { id: 'amber', label: t.themeAmber, swatch: 'linear-gradient(135deg, #f59e0b, #1c1205)' },
+                  { id: 'ocean', label: t.themeOcean, swatch: 'linear-gradient(135deg, #38bdf8, #061f3a)' },
+                  { id: 'crimson', label: t.themeCrimson, swatch: 'linear-gradient(135deg, #f43f5e, #270813)' },
+                  { id: 'platinum', label: t.themePlatinum, swatch: 'linear-gradient(135deg, #e2e8f0, #1f2430)' },
                 ] as Array<{ id: ThemeId; label: string; swatch: string }>
               ).map((th) => (
                 <button
@@ -280,8 +283,8 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
                   }`}
                 >
                   <span
-                    className="w-4 h-4 rounded-full shrink-0"
-                    style={{ backgroundColor: th.swatch }}
+                    className="w-4 h-4 rounded-full shrink-0 border border-white/30"
+                    style={{ background: th.swatch }}
                   />
                   <span className="truncate">{th.label}</span>
                 </button>

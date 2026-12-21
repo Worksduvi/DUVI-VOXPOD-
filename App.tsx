@@ -76,6 +76,9 @@ const THEME_META_COLOR: Record<string, string> = {
   indigo: '#080312',
   emerald: '#020d0a',
   amber: '#0d0904',
+  ocean: '#020b18',
+  crimson: '#120408',
+  platinum: '#0c0e14',
 };
 
 const App: React.FC = () => {

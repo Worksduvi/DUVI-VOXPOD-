@@ -102,6 +102,9 @@ export interface Translations {
   themeIndigo: string;
   themeEmerald: string;
   themeAmber: string;
+  themeOcean: string;
+  themeCrimson: string;
+  themePlatinum: string;
   hapticLabel: string;
   hapticOn: string;
   hapticOff: string;
@@ -424,10 +427,13 @@ const es: Translations = {
   lightMode: 'Modo Claro',
   appearanceLabel: 'Apariencia',
   languageLabel: 'Idioma',
-  themeLabel: 'Temas (3)',
+  themeLabel: 'Temas (6)',
   themeIndigo: 'Índigo Cosmos',
   themeEmerald: 'Esmeralda Studio',
   themeAmber: 'Ámbar Vinilo',
+  themeOcean: 'Océano 3D',
+  themeCrimson: 'Rubí Carbón 3D',
+  themePlatinum: 'Titanio Aura 3D',
   hapticLabel: 'Sonidos Hápticos (Base64)',
   hapticOn: 'Activado',
   hapticOff: 'Silenciado',
@@ -735,10 +741,13 @@ const en: Translations = {
   lightMode: 'Light Mode',
   appearanceLabel: 'Appearance',
   languageLabel: 'Language',
-  themeLabel: 'Themes (3)',
+  themeLabel: 'Themes (6)',
   themeIndigo: 'Indigo Cosmos',
   themeEmerald: 'Emerald Studio',
   themeAmber: 'Amber Vinyl',
+  themeOcean: 'Abyssal Ocean 3D',
+  themeCrimson: 'Carbon Ruby 3D',
+  themePlatinum: 'Titanium Aura 3D',
   hapticLabel: 'Haptic Sounds (Base64)',
   hapticOn: 'On',
   hapticOff: 'Muted',
@@ -1046,10 +1055,13 @@ const zh: Translations = {
   lightMode: '浅色模式',
   appearanceLabel: '外观模式',
   languageLabel: '界面语言',
-  themeLabel: '主题切换 (3)',
+  themeLabel: '主题切换 (6)',
   themeIndigo: '靛蓝星云',
   themeEmerald: '翡翠工作室',
   themeAmber: '琥珀黑胶',
+  themeOcean: '深海蓝镜 3D',
+  themeCrimson: '曜石绯红 3D',
+  themePlatinum: '钛银极光 3D',
   hapticLabel: '轻柔触感音效 (Base64)',
   hapticOn: '开启',
   hapticOff: '关闭',
