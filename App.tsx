@@ -28,6 +28,7 @@ import {
   LocalModelInfo,
   OpenManusMemoryItem,
   PodcastFormatId,
+  ThemeId,
   ToastMessage,
   Voice,
 } from './types';
@@ -72,13 +73,15 @@ import {
 } from './services/gemini';
 import { detectLocalModels } from './services/aiEngine';
 
-const THEME_META_COLOR: Record<string, string> = {
+const THEME_META_COLOR: Record<ThemeId, string> = {
   indigo: '#080312',
   emerald: '#020d0a',
   amber: '#0d0904',
   ocean: '#020b18',
   crimson: '#120408',
   platinum: '#0c0e14',
+  aurora: '#040d14',
+  sunset: '#14070e',
 };
 
 const App: React.FC = () => {
@@ -531,8 +534,10 @@ const App: React.FC = () => {
       <TopBar
         t={t}
         darkMode={settings.darkMode}
+        theme={settings.theme}
         language={settings.language}
         onToggleDarkMode={() => handleUpdateSettings({ darkMode: !settings.darkMode })}
+        onChangeTheme={(nextTheme: ThemeId) => handleUpdateSettings({ theme: nextTheme })}
         onChangeLanguage={(lang: Language) => handleUpdateSettings({ language: lang })}
         onHaptic={() => triggerHaptic()}
       />

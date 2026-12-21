@@ -117,7 +117,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
     { label: 'Splash screen animado', status: 'ok' },
     { label: 'Idiomas completos: ES / EN / ZH', status: 'ok' },
     { label: 'Modo oscuro / claro', status: 'ok' },
-    { label: '3 temas reales (Índigo / Esmeralda / Ámbar)', status: 'ok' },
+    { label: '8 temas reales (Índigo / Esmeralda / Ámbar / Océano / Rubí / Titanio / Aurora / Ocaso)', status: 'ok' },
     { label: '3 sonidos hápticos Base64 ON/OFF', status: 'ok' },
     { label: 'Importar / Exportar JSON real', status: 'ok' },
     { label: 'Limpiar caché offline', status: 'ok' },
@@ -154,8 +154,8 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
         <PWAInstallButton t={t} onAction={() => onHaptic()} />
       </div>
 
-      {/* Sub-navigation */}
-      <div className="flex gap-2 overflow-x-auto pb-1 custom-scrollbar">
+      {/* Sub-navigation switch menu (60% opacity) */}
+      <div className="flex gap-2 overflow-x-auto p-1.5 rounded-2xl switch-menu-60 custom-scrollbar">
         {subTabs.map((item) => {
           const Icon = item.icon;
           const active = subTab === item.id;
@@ -167,8 +167,8 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
                 onHaptic();
                 setSubTab(item.id);
               }}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap shrink-0 transition-all border ${
-                active ? 'studio-accent-bg border-transparent' : 'studio-soft'
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all border ${
+                active ? 'studio-accent-bg border-transparent' : 'border-transparent studio-muted hover:bg-white/10'
               }`}
             >
               <Icon size={14} />
@@ -254,13 +254,13 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
             </div>
           </div>
 
-          {/* 6 Themes (3 classic + 3 new 3D textured gradients) */}
+          {/* 8 Themes (3 classic + 5 3D textured gradients) */}
           <div className="glass-panel rounded-3xl p-6 space-y-4">
             <div className="flex items-center gap-2">
               <Palette size={18} className="studio-accent-text" />
               <h3 className="text-sm font-black">{t.themeLabel}</h3>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {(
                 [
                   { id: 'indigo', label: t.themeIndigo, swatch: 'linear-gradient(135deg, #8b5cf6, #16092f)' },
@@ -269,6 +269,8 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
                   { id: 'ocean', label: t.themeOcean, swatch: 'linear-gradient(135deg, #38bdf8, #061f3a)' },
                   { id: 'crimson', label: t.themeCrimson, swatch: 'linear-gradient(135deg, #f43f5e, #270813)' },
                   { id: 'platinum', label: t.themePlatinum, swatch: 'linear-gradient(135deg, #e2e8f0, #1f2430)' },
+                  { id: 'aurora', label: t.themeAurora, swatch: 'linear-gradient(135deg, #2dd4bf, #7c3aed)' },
+                  { id: 'sunset', label: t.themeSunset, swatch: 'linear-gradient(135deg, #fb923c, #ec4899)' },
                 ] as Array<{ id: ThemeId; label: string; swatch: string }>
               ).map((th) => (
                 <button

@@ -15,6 +15,10 @@ export interface Translations {
   iosGuideTitle: string;
   iosGuideStep1: string;
   iosGuideStep2: string;
+  installGuideTitle: string;
+  installGuideStep1: string;
+  installGuideStep2: string;
+  installGuideNote: string;
   close: string;
 
   // Sidebar / Nav
@@ -105,6 +109,8 @@ export interface Translations {
   themeOcean: string;
   themeCrimson: string;
   themePlatinum: string;
+  themeAurora: string;
+  themeSunset: string;
   hapticLabel: string;
   hapticOn: string;
   hapticOff: string;
@@ -351,6 +357,10 @@ const es: Translations = {
   iosGuideTitle: 'Instalar en iPhone / iPad',
   iosGuideStep1: 'Pulsa el botón Compartir en Safari.',
   iosGuideStep2: 'Selecciona "Añadir a pantalla de inicio".',
+  installGuideTitle: 'Instalar App',
+  installGuideStep1: 'Abre el menú del navegador (⋮ o iconos de la barra de direcciones).',
+  installGuideStep2: 'Selecciona "Instalar app" o "Añadir a pantalla de inicio".',
+  installGuideNote: 'En navegadores compatibles fuera de vista previa, este botón abrirá el diálogo de instalación directa.',
   close: 'Cerrar',
 
   navVox: 'VOX STUDIO',
@@ -427,13 +437,15 @@ const es: Translations = {
   lightMode: 'Modo Claro',
   appearanceLabel: 'Apariencia',
   languageLabel: 'Idioma',
-  themeLabel: 'Temas (6)',
+  themeLabel: 'Temas (8)',
   themeIndigo: 'Índigo Cosmos',
   themeEmerald: 'Esmeralda Studio',
   themeAmber: 'Ámbar Vinilo',
   themeOcean: 'Océano 3D',
   themeCrimson: 'Rubí Carbón 3D',
   themePlatinum: 'Titanio Aura 3D',
+  themeAurora: 'Aurora Neón 3D',
+  themeSunset: 'Ocaso Solar 3D',
   hapticLabel: 'Sonidos Hápticos (Base64)',
   hapticOn: 'Activado',
   hapticOff: 'Silenciado',
@@ -665,6 +677,10 @@ const en: Translations = {
   iosGuideTitle: 'Install on iPhone / iPad',
   iosGuideStep1: 'Tap the Share button in Safari.',
   iosGuideStep2: 'Scroll down and tap "Add to Home Screen".',
+  installGuideTitle: 'Install App',
+  installGuideStep1: 'Open your browser menu (⋮ or address bar install icon).',
+  installGuideStep2: 'Select "Install app" or "Add to Home Screen".',
+  installGuideNote: 'On supported browsers outside preview mode, this button launches the native install prompt directly.',
   close: 'Close',
 
   navVox: 'VOX STUDIO',
@@ -741,13 +757,15 @@ const en: Translations = {
   lightMode: 'Light Mode',
   appearanceLabel: 'Appearance',
   languageLabel: 'Language',
-  themeLabel: 'Themes (6)',
+  themeLabel: 'Themes (8)',
   themeIndigo: 'Indigo Cosmos',
   themeEmerald: 'Emerald Studio',
   themeAmber: 'Amber Vinyl',
   themeOcean: 'Abyssal Ocean 3D',
   themeCrimson: 'Carbon Ruby 3D',
   themePlatinum: 'Titanium Aura 3D',
+  themeAurora: 'Neon Aurora 3D',
+  themeSunset: 'Solar Sunset 3D',
   hapticLabel: 'Haptic Sounds (Base64)',
   hapticOn: 'On',
   hapticOff: 'Muted',
@@ -979,6 +997,10 @@ const zh: Translations = {
   iosGuideTitle: '安装到 iPhone / iPad',
   iosGuideStep1: '点击 Safari 工具栏中的“分享”按钮。',
   iosGuideStep2: '向下滚动并点击“添加到主屏幕”。',
+  installGuideTitle: '安装应用',
+  installGuideStep1: '打开浏览器菜单（⋮ 或地址栏安装图标）。',
+  installGuideStep2: '选择“安装应用”或“添加到主屏幕”。',
+  installGuideNote: '在支持 PWA 的浏览器中，此按钮会直接触发系统安装对话框。',
   close: '关闭',
 
   navVox: 'VOX 语音',
@@ -1055,13 +1077,15 @@ const zh: Translations = {
   lightMode: '浅色模式',
   appearanceLabel: '外观模式',
   languageLabel: '界面语言',
-  themeLabel: '主题切换 (6)',
+  themeLabel: '主题切换 (8)',
   themeIndigo: '靛蓝星云',
   themeEmerald: '翡翠工作室',
   themeAmber: '琥珀黑胶',
   themeOcean: '深海蓝镜 3D',
   themeCrimson: '曜石绯红 3D',
   themePlatinum: '钛银极光 3D',
+  themeAurora: '极光霓虹 3D',
+  themeSunset: '落日熔金 3D',
   hapticLabel: '轻柔触感音效 (Base64)',
   hapticOn: '开启',
   hapticOff: '关闭',

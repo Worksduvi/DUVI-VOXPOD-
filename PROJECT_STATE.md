@@ -31,3 +31,10 @@
 ## 6. Fix CI GitHub & 3 Temas 3D
 - **Fix ERESOLVE React 19:** Actualizados `recharts` a `2.15.4` y `lucide-react` a `0.500.0` en `package.json` para compatibilidad nativa con `react@^19.2.3` en `npm install --no-audit --no-fund`.
 - **3 temas nuevos 3D (`index.css`, `types.ts`, `services/i18n.ts`, `components/SettingsPanel.tsx`, `App.tsx`):** `ocean` (Océano 3D), `crimson` (Rubí Carbón 3D) y `platinum` (Titanio Aura 3D) con degradados por capas, texturas micro-CSS 3D y soporte oscuro/claro.
+
+## 7. PWA Install, Transparencia, 2 Temas Extras & Switch 60%
+- **Botón Install App (`components/PWAInstallButton.tsx`, `services/i18n.ts`):** Siempre visible cuando no está instalada (prompt nativo si hay `beforeinstallprompt`, guía iOS en Safari o guía navegador en fallback).
+- **Transparencia y fondo dinámico (`index.css`, `components/AmbientWaveBackdrop.tsx`):** Opacidad de bloques reducida (`--studio-surface` 0.34–0.46, `--studio-bg-elevated` 0.60, `blur(12px)`) y mayor contraste en ondas SVG.
+- **Selector de temas en TopBar y 2 temas nuevos (`types.ts`, `index.css`, `services/i18n.ts`, `components/TopBar.tsx`, `components/SettingsPanel.tsx`, `App.tsx`):** Añadidos `aurora` (Aurora Neón 3D) y `sunset` (Ocaso Solar 3D) — total 8 temas — con botón selector junto al Pomodoro.
+- **Menús tipo switch al 60% (`index.css`, `components/TopBar.tsx`, `components/SettingsPanel.tsx`):** Clase `.switch-menu-60` aplicada a menús desplegables de tema/idioma y barra de sub-pestañas de Ajustes (mantiene `.bottom-nav-60` en móvil).
+

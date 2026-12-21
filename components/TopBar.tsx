@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Globe,
   Moon,
+  Palette,
   Pause,
   Play,
   RotateCcw,
@@ -13,13 +14,15 @@ import BrandLogo from './BrandLogo';
 import PWAInstallButton from './PWAInstallButton';
 import { playPomodoroChime } from '../services/sound';
 import { Translations } from '../services/i18n';
-import { Language } from '../types';
+import { Language, ThemeId } from '../types';
 
 interface TopBarProps {
   t: Translations;
   darkMode: boolean;
+  theme: ThemeId;
   language: Language;
   onToggleDarkMode: () => void;
+  onChangeTheme: (theme: ThemeId) => void;
   onChangeLanguage: (lang: Language) => void;
   onHaptic: () => void;
 }
@@ -30,22 +33,37 @@ const LANG_OPTIONS: Array<{ id: Language; short: string; label: string }> = [
   { id: 'zh', short: 'ZH', label: '中文' },
 ];
 
+const THEME_SWATCH: Record<ThemeId, string> = {
+  indigo: 'linear-gradient(135deg, #8b5cf6, #16092f)',
+  emerald: 'linear-gradient(135deg, #10b981, #041f18)',
+  amber: 'linear-gradient(135deg, #f59e0b, #1c1205)',
+  ocean: 'linear-gradient(135deg, #38bdf8, #061f3a)',
+  crimson: 'linear-gradient(135deg, #f43f5e, #270813)',
+  platinum: 'linear-gradient(135deg, #e2e8f0, #1f2430)',
+  aurora: 'linear-gradient(135deg, #2dd4bf, #7c3aed)',
+  sunset: 'linear-gradient(135deg, #fb923c, #ec4899)',
+};
+
 const TopBar: React.FC<TopBarProps> = ({
   t,
   darkMode,
+  theme,
   language,
   onToggleDarkMode,
+  onChangeTheme,
   onChangeLanguage,
   onHaptic,
 }) => {
   const [timeLeft, setTimeLeft] = useState(25 * 60);
   const [isRunning, setIsRunning] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
   const timerRef = useRef<number | null>(null);
   const langMenuRef = useRef<HTMLDivElement | null>(null);
+  const themeMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
@@ -59,15 +77,18 @@ const TopBar: React.FC<TopBarProps> = ({
   }, []);
 
   useEffect(() => {
-    if (!langMenuOpen) return;
+    if (!langMenuOpen && !themeMenuOpen) return;
     const handleOutside = (event: MouseEvent) => {
       if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
         setLangMenuOpen(false);
       }
+      if (themeMenuRef.current && !themeMenuRef.current.contains(event.target as Node)) {
+        setThemeMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
-  }, [langMenuOpen]);
+  }, [langMenuOpen, themeMenuOpen]);
 
   useEffect(() => {
     if (isRunning && timeLeft > 0) {
@@ -104,6 +125,17 @@ const TopBar: React.FC<TopBarProps> = ({
   };
 
   const activeLang = LANG_OPTIONS.find((l) => l.id === language) || LANG_OPTIONS[0];
+
+  const themeOptions: Array<{ id: ThemeId; label: string }> = [
+    { id: 'indigo', label: t.themeIndigo },
+    { id: 'emerald', label: t.themeEmerald },
+    { id: 'amber', label: t.themeAmber },
+    { id: 'ocean', label: t.themeOcean },
+    { id: 'crimson', label: t.themeCrimson },
+    { id: 'platinum', label: t.themePlatinum },
+    { id: 'aurora', label: t.themeAurora },
+    { id: 'sunset', label: t.themeSunset },
+  ];
 
   return (
     <header className="h-16 shrink-0 border-b border-white/10 flex items-center justify-between gap-3 px-4 sm:px-8 glass-panel z-50">
@@ -178,6 +210,59 @@ const TopBar: React.FC<TopBarProps> = ({
           </button>
         </div>
 
+        {/* Theme Switcher button next to Pomodoro */}
+        <div className="relative shrink-0" ref={themeMenuRef}>
+          <button
+            type="button"
+            onClick={() => {
+              onHaptic();
+              setLangMenuOpen(false);
+              setThemeMenuOpen((prev) => !prev);
+            }}
+            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl studio-soft text-[11px] font-bold hover:opacity-100 transition-opacity whitespace-nowrap"
+            aria-label={t.themeLabel}
+            aria-expanded={themeMenuOpen}
+            title={t.themeLabel}
+          >
+            <Palette size={15} className="studio-accent-text" />
+            <span
+              className="w-2.5 h-2.5 rounded-full border border-white/40 shrink-0"
+              style={{ background: THEME_SWATCH[theme] }}
+              aria-hidden="true"
+            />
+          </button>
+
+          {themeMenuOpen && (
+            <div
+              className="absolute right-0 mt-2 w-48 rounded-2xl switch-menu-60 shadow-xl p-1.5 z-[70] space-y-1"
+              role="menu"
+            >
+              {themeOptions.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    onHaptic();
+                    onChangeTheme(opt.id);
+                    setThemeMenuOpen(false);
+                  }}
+                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2.5 transition-colors ${
+                    theme === opt.id ? 'studio-accent-bg' : 'hover:bg-white/10'
+                  }`}
+                >
+                  <span
+                    className="w-3.5 h-3.5 rounded-full shrink-0 border border-white/40"
+                    style={{ background: THEME_SWATCH[opt.id] }}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{opt.label}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
         {/* Dark / Light Mode button next to Pomodoro */}
         <button
           type="button"
@@ -198,6 +283,7 @@ const TopBar: React.FC<TopBarProps> = ({
             type="button"
             onClick={() => {
               onHaptic();
+              setThemeMenuOpen(false);
               setLangMenuOpen((prev) => !prev);
             }}
             className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl studio-soft text-[11px] font-bold hover:opacity-100 transition-opacity whitespace-nowrap"
@@ -211,7 +297,7 @@ const TopBar: React.FC<TopBarProps> = ({
 
           {langMenuOpen && (
             <div
-              className="absolute right-0 mt-2 w-32 rounded-2xl studio-elevated shadow-xl p-1.5 z-[70] space-y-1"
+              className="absolute right-0 mt-2 w-32 rounded-2xl switch-menu-60 shadow-xl p-1.5 z-[70] space-y-1"
               role="menu"
             >
               {LANG_OPTIONS.map((opt) => (

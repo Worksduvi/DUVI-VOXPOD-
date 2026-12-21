@@ -47,19 +47,19 @@ const AmbientWaveBackdrop: React.FC = () => {
       <svg
         viewBox="0 0 1440 800"
         preserveAspectRatio="xMidYMid slice"
-        className="w-full h-full opacity-80"
+        className="w-full h-full opacity-95"
       >
         <defs>
           <linearGradient id="dv-tide-grad-a" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.06" />
-            <stop offset="35%" stopColor="#a78bfa" stopOpacity="0.30" />
-            <stop offset="70%" stopColor="#38bdf8" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="#d946ef" stopOpacity="0.08" />
+            <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.14" />
+            <stop offset="35%" stopColor="#a78bfa" stopOpacity="0.48" />
+            <stop offset="70%" stopColor="#38bdf8" stopOpacity="0.42" />
+            <stop offset="100%" stopColor="#d946ef" stopOpacity="0.18" />
           </linearGradient>
           <linearGradient id="dv-tide-grad-b" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.05" />
-            <stop offset="50%" stopColor="#c084fc" stopOpacity="0.26" />
-            <stop offset="100%" stopColor="#6366f1" stopOpacity="0.08" />
+            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.12" />
+            <stop offset="50%" stopColor="#c084fc" stopOpacity="0.44" />
+            <stop offset="100%" stopColor="#6366f1" stopOpacity="0.16" />
           </linearGradient>
         </defs>
 
