@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Languages, ShieldAlert, Sparkles, X } from 'lucide-react';
+import { Languages, Monitor, RotateCw, ShieldAlert, Smartphone, Sparkles, Tablet, X } from 'lucide-react';
 import TopBar from './components/TopBar';
 import Sidebar from './components/Sidebar';
 import AudioPlayer from './components/AudioPlayer';
@@ -65,7 +65,7 @@ import {
   validateBackupPayload,
 } from './services/db';
 import { getTranslations } from './services/i18n';
-import { playHapticSound } from './services/sound';
+import { generateOfflineVoiceMaster, playHapticSound } from './services/sound';
 import {
   checkFacts,
   generatePodcast,
@@ -325,7 +325,35 @@ const App: React.FC = () => {
     }
     setIsProcessing(true);
     try {
-      const res = await generateTTS(voxText, selectedVoice.id, selectedEmotion, aiContext);
+      let res: { buffer: AudioBuffer; context: AudioContext };
+      let providerUsed: HistoryItem['provider'] = 'gemini';
+      let modelUsed = 'gemini-2.5-flash-preview-tts';
+
+      const hasGeminiKey =
+        apiSlots.some((s) => s.enabled && s.provider === 'gemini' && s.apiKey.trim().length > 0) ||
+        Boolean(
+          (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
+            ?.VITE_GEMINI_API_KEY?.trim()
+        );
+
+      if (hasGeminiKey && !settings.offlineMode) {
+        try {
+          res = await generateTTS(voxText, selectedVoice.id, selectedEmotion, aiContext);
+          notify('success', t.generationSaved);
+        } catch {
+          // Fallback to offline procedural voice synthesizer
+          res = await generateOfflineVoiceMaster(voxText, selectedVoice.gender, settings.language);
+          providerUsed = 'local';
+          modelUsed = 'offline-procedural-preview';
+          notify('info', t.audioOfflineNotice);
+        }
+      } else {
+        res = await generateOfflineVoiceMaster(voxText, selectedVoice.gender, settings.language);
+        providerUsed = 'local';
+        modelUsed = 'offline-procedural-preview';
+        notify('info', t.audioOfflineNotice);
+      }
+
       if (audioCtxRef.current && audioCtxRef.current !== res.context && audioCtxRef.current.state !== 'closed') {
         audioCtxRef.current.close().catch(() => {});
       }
@@ -340,10 +368,9 @@ const App: React.FC = () => {
         type: 'vox',
         words,
         durationSec: Math.max(1, Math.round(res.buffer.duration)),
-        provider: 'gemini',
-        model: 'gemini-2.5-flash-preview-tts',
+        provider: providerUsed,
+        model: modelUsed,
       });
-      notify('success', t.generationSaved);
     } catch (err) {
       notify('error', err instanceof Error ? err.message : String(err));
     } finally {
@@ -530,21 +557,115 @@ const App: React.FC = () => {
   const activeViewport: ViewportMode = settings.viewportMode || 'desktop';
   const isLandscape = Boolean(settings.landscapeMode);
 
+  const viewportDimensions =
+    activeViewport === 'mobile'
+      ? isLandscape
+        ? '740 × 412'
+        : '390 × 844'
+      : activeViewport === 'tablet'
+        ? isLandscape
+          ? '1024 × 768'
+          : '768 × 1024'
+        : '100%';
+
   const frameClass =
     activeViewport === 'mobile'
       ? isLandscape
-        ? 'w-full max-w-[740px] h-[min(412px,calc(100vh-1.5rem))] rounded-[2rem] border border-white/20 shadow-2xl mx-auto my-auto transform-gpu'
-        : 'w-full max-w-[400px] h-[min(844px,calc(100vh-1.5rem))] rounded-[2.25rem] border border-white/20 shadow-2xl mx-auto my-auto transform-gpu'
+        ? 'w-full max-w-[740px] h-[min(412px,calc(100vh-4.25rem))] rounded-[2rem] border border-white/20 shadow-2xl mx-auto transform-gpu'
+        : 'w-full max-w-[390px] h-[min(844px,calc(100vh-4.25rem))] rounded-[2.25rem] border border-white/20 shadow-2xl mx-auto transform-gpu'
       : activeViewport === 'tablet'
         ? isLandscape
-          ? 'w-full max-w-[1024px] h-[min(700px,calc(100vh-1.5rem))] rounded-[1.75rem] border border-white/20 shadow-2xl mx-auto my-auto transform-gpu'
-          : 'w-full max-w-[768px] h-[min(960px,calc(100vh-1.5rem))] rounded-[1.75rem] border border-white/20 shadow-2xl mx-auto my-auto transform-gpu'
+          ? 'w-full max-w-[1024px] h-[min(768px,calc(100vh-4.25rem))] rounded-[1.75rem] border border-white/20 shadow-2xl mx-auto transform-gpu'
+          : 'w-full max-w-[768px] h-[min(1024px,calc(100vh-4.25rem))] rounded-[1.75rem] border border-white/20 shadow-2xl mx-auto transform-gpu'
         : 'w-full h-screen';
 
+  const handleSetViewport = (mode: ViewportMode) => {
+    triggerHaptic();
+    handleUpdateSettings({
+      viewportMode: mode,
+      landscapeMode: mode === 'desktop' ? false : settings.landscapeMode,
+    });
+  };
+
   return (
-    <div className="h-screen w-full flex items-center justify-center overflow-hidden studio-root relative selection:bg-violet-500/30">
+    <div
+      className={`h-screen w-full flex flex-col items-center ${
+        activeViewport === 'desktop' ? 'justify-center' : 'justify-center gap-2 py-2 px-2'
+      } overflow-hidden studio-root relative selection:bg-violet-500/30`}
+    >
       <AmbientWaveBackdrop />
       {showSplash && <SplashScreen onDone={() => setShowSplash(false)} />}
+
+      {activeViewport !== 'desktop' && (
+        <div
+          role="toolbar"
+          aria-label={t.viewportLabel}
+          className="switch-menu-60 z-[80] shrink-0 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-2xl border border-white/15 shadow-lg max-w-full"
+        >
+          <button
+            type="button"
+            onClick={() => handleSetViewport('desktop')}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl studio-soft text-[11px] font-bold hover:opacity-95 transition-opacity"
+            title={t.viewportDesktop}
+          >
+            <Monitor size={13} />
+            <span className="hidden sm:inline">{t.viewportDesktop}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSetViewport('tablet')}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all ${
+              activeViewport === 'tablet' ? 'studio-accent-bg' : 'studio-soft hover:opacity-95'
+            }`}
+            title={t.viewportIpad}
+          >
+            <Tablet size={13} />
+            <span className="hidden sm:inline">{t.viewportIpad}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSetViewport('mobile')}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all ${
+              activeViewport === 'mobile' ? 'studio-accent-bg' : 'studio-soft hover:opacity-95'
+            }`}
+            title={t.viewportMobile}
+          >
+            <Smartphone size={13} />
+            <span className="hidden sm:inline">{t.viewportMobile}</span>
+          </button>
+
+          <span className="px-2 py-0.5 rounded-lg studio-soft text-[10px] font-black tabular-nums tracking-wide studio-muted">
+            {viewportDimensions}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => {
+              triggerHaptic();
+              handleUpdateSettings({ landscapeMode: !settings.landscapeMode });
+            }}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all ${
+              isLandscape ? 'studio-accent-bg' : 'studio-soft hover:opacity-95'
+            }`}
+            title={isLandscape ? t.orientationPortrait : t.orientationLandscape}
+          >
+            <RotateCw size={13} />
+            <span className="hidden md:inline">
+              {isLandscape ? t.orientationLandscape : t.orientationPortrait}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSetViewport('desktop')}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl studio-soft text-[11px] font-bold text-rose-300 hover:opacity-95 transition-opacity"
+            title={t.viewportExitDesktop}
+          >
+            <X size={13} />
+            <span className="hidden md:inline">{t.viewportExitDesktop}</span>
+          </button>
+        </div>
+      )}
 
       <div
         data-viewport={activeViewport}
@@ -755,6 +876,10 @@ const App: React.FC = () => {
               sources={podSources}
               isProcessing={isProcessing}
               onGenerate={handlePodGenerate}
+              onSendToVox={(script) => {
+                handleChangeVoxText(script);
+                setActiveTab(AppTab.VOX);
+              }}
               t={t}
               onNotify={notify}
               onHaptic={() => triggerHaptic()}

@@ -43,4 +43,14 @@
 - **Ecualizador degradado interactivo (`components/HeaderBanner.tsx`, `services/sound.ts`, `index.css`):** Barras con degradados multicolor, disolución radial y ondas tipo pisadas sobre agua al tocar/hacer clic, más síntesis Web Audio 3D de disco de vinilo con eco estéreo expansivo (`playVinylRippleSound`).
 - **Transparencia extra (`index.css`):** Reducción adicional de ~15% en opacidad de paneles, elevación, menús switch y navegación inferior (`blur(8px)`) para resaltar el fondo dinámico.
 
+## 9. Fix Selector iPad/Escritorio Chrome, Teleprompter, .SRT & Pack Nuevo
+- **Fix selector vista iPad / Escritorio (`components/TopBar.tsx`, `index.css`, `App.tsx`, `services/i18n.ts`):** Menús desplegables de TopBar renderizados con `createPortal(..., document.body)` (`position: fixed`, `z-[9999]`, cierre por `pointerdown`/`Escape`/`resize`) para evitar recorte por `overflow-x: auto`/`overflow-hidden`; barra de dispositivos estilo Chrome flotante fuera del marco cuando `viewportMode !== 'desktop'` con cambio directo Escritorio/iPad/Móvil, badge de dimensiones y rotación horizontal.
+- **2 funciones nuevas offline (`components/VoxProToolkit.tsx`, `services/i18n.ts`):** Teleprompter en vivo (portal modal `z-[96]`, auto-scroll sincronizado a WPM, velocidad `0.5x–2.0x`, tamaño de fuente, modo espejo, atajos `Space`/`Esc`) y exportación de subtítulos `.SRT` + copiado limpio sin etiquetas `[...]`.
+- **Pack de contenido nuevo (`components/VoxProToolkit.tsx`, `services/i18n.ts`):** 18 guiones originales libres de derechos (6 por idioma `es`/`en`/`zh`: reel, story, news, tutorial, motivation, qa) con filtro `Todos` / `Clásico` / `Pack Nuevo` y badge identificador.
 
+## 10. Auditoría Integral, Reparación de Fallos & Puente de Estudio
+- **AudioPlayer Interactivo (`components/AudioPlayer.tsx`, `services/i18n.ts`):** Waveform interactivo con scrubbing/seek por clic y arrastre táctil, tiempo actual / duración en vivo, y soporte de flechas de teclado (+/- 3s).
+- **Persistencia de Audio en AtmosMixer (`components/AtmosMixer.tsx`):** Eliminado corte de audio al cambiar de pestaña para permitir escribir guiones con atmósfera de fondo; sincronización automática de volúmenes activos al montar.
+- **Puente DuviPod AI -> VOX Studio (`components/PodcastStudio.tsx`, `App.tsx`, `services/i18n.ts`):** Botón directo "Enviar a VOX Studio" para cargar el guión generado y cambiar de pestaña en un solo toque sin tener que copiar/pegar manualmente.
+- **Síntesis de Voz Resiliente Offline (`services/sound.ts`, `App.tsx`, `services/i18n.ts`):** Motor procedural de formantes vocales + SpeechSynthesis como fallback ante ausencia de API key o modo offline, garantizando generación, waveform, seek y exportación WAV inmediata sin bloqueos.
+- **Ajustes de Interfaz en Marco Móvil (`index.css`):** Ancho y posición adaptados para el diálogo flotante del Especialista en vista simulada móvil.

@@ -26,11 +26,17 @@ const AtmosMixer: React.FC<AtmosMixerProps> = ({
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    // Sync active channel volumes on mount so soundscape matches UI state
+    AMBIENT_SOUNDS.forEach((s) => {
+      const val = volumes[s.id] ?? 0;
+      if (val > 0) {
+        ambientEngine.setVolume(s.id, val);
+      }
+    });
     return () => {
       if (timerRef.current !== null) {
         window.clearInterval(timerRef.current);
       }
-      ambientEngine.stopAll();
     };
   }, []);
 

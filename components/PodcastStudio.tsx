@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { BookOpen, Copy, Download, ListOrdered, Radio } from 'lucide-react';
+import { BookOpen, Copy, Download, ListOrdered, Mic2, Radio } from 'lucide-react';
 import { GroundingSource, Language, PodcastFormatId } from '../types';
 import { Translations } from '../services/i18n';
 
@@ -17,6 +17,7 @@ interface PodcastStudioProps {
   sources: GroundingSource[];
   isProcessing: boolean;
   onGenerate: () => void;
+  onSendToVox?: (script: string) => void;
   t: Translations;
   onNotify: (type: 'info' | 'success' | 'warning' | 'error', text: string) => void;
   onHaptic: () => void;
@@ -69,6 +70,7 @@ const PodcastStudio: React.FC<PodcastStudioProps> = ({
   sources,
   isProcessing,
   onGenerate,
+  onSendToVox,
   t,
   onNotify,
   onHaptic,
@@ -329,11 +331,26 @@ const PodcastStudio: React.FC<PodcastStudioProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyScript}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl studio-accent-bg text-xs font-bold"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl studio-soft text-xs font-bold"
                 >
                   <Copy size={13} />
                   <span>{copied ? t.copied : t.copyScript}</span>
                 </button>
+                {onSendToVox && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onHaptic();
+                      if (!script.trim()) return;
+                      onSendToVox(script);
+                      onNotify('success', t.podSentToVoxMsg);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl studio-accent-bg text-xs font-bold glow-button"
+                  >
+                    <Mic2 size={13} />
+                    <span>{t.podSendToVox}</span>
+                  </button>
+                )}
               </div>
             </div>
             {showNotes && (

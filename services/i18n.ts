@@ -347,6 +347,25 @@ export interface Translations {
   statsVoxCount: string;
   statsPodCount: string;
   statsExportCsv: string;
+  voxTeleprompterBtn: string;
+  voxTeleprompterTitle: string;
+  voxTeleprompterMirror: string;
+  voxTeleprompterSpeed: string;
+  voxTeleprompterSize: string;
+  voxExportSrt: string;
+  voxCopyClean: string;
+  voxCopiedClean: string;
+  voxSrtExported: string;
+  voxPackAll: string;
+  voxPackClassic: string;
+  voxPackNew: string;
+  voxPackNewBadge: string;
+  viewportExitDesktop: string;
+  viewportIpad: string;
+  podSendToVox: string;
+  podSentToVoxMsg: string;
+  audioSeekAria: string;
+  audioOfflineNotice: string;
 }
 
 const es: Translations = {
@@ -673,6 +692,25 @@ const es: Translations = {
   statsVoxCount: 'Sesiones VOX',
   statsPodCount: 'Guiones Podcast',
   statsExportCsv: 'Exportar CSV',
+  voxTeleprompterBtn: 'Teleprompter',
+  voxTeleprompterTitle: 'Teleprompter en Vivo',
+  voxTeleprompterMirror: 'Espejo',
+  voxTeleprompterSpeed: 'Velocidad',
+  voxTeleprompterSize: 'Tamaño',
+  voxExportSrt: 'Exportar .SRT',
+  voxCopyClean: 'Copiar limpio',
+  voxCopiedClean: 'Texto sin etiquetas copiado.',
+  voxSrtExported: 'Subtítulos .SRT descargados.',
+  voxPackAll: 'Todos',
+  voxPackClassic: 'Clásico',
+  voxPackNew: 'Pack Nuevo',
+  voxPackNewBadge: 'NUEVO',
+  viewportExitDesktop: 'Volver a Escritorio',
+  viewportIpad: 'iPad / Tablet',
+  podSendToVox: 'Enviar a VOX Studio',
+  podSentToVoxMsg: 'Guión cargado en VOX Studio listo para masterizar.',
+  audioSeekAria: 'Barra de reproducción interactiva',
+  audioOfflineNotice: 'Audio generado con motor de voz Offline (añade clave Gemini para neural).',
 };
 
 const en: Translations = {
@@ -999,6 +1037,25 @@ const en: Translations = {
   statsVoxCount: 'VOX Sessions',
   statsPodCount: 'Podcast Scripts',
   statsExportCsv: 'Export CSV',
+  voxTeleprompterBtn: 'Teleprompter',
+  voxTeleprompterTitle: 'Live Teleprompter',
+  voxTeleprompterMirror: 'Mirror',
+  voxTeleprompterSpeed: 'Speed',
+  voxTeleprompterSize: 'Size',
+  voxExportSrt: 'Export .SRT',
+  voxCopyClean: 'Copy clean',
+  voxCopiedClean: 'Clean script copied (tags removed).',
+  voxSrtExported: '.SRT captions downloaded.',
+  voxPackAll: 'All',
+  voxPackClassic: 'Classic',
+  voxPackNew: 'New Pack',
+  voxPackNewBadge: 'NEW',
+  viewportExitDesktop: 'Back to Desktop',
+  viewportIpad: 'iPad / Tablet',
+  podSendToVox: 'Send to VOX Studio',
+  podSentToVoxMsg: 'Script loaded into VOX Studio ready to master.',
+  audioSeekAria: 'Interactive playback progress bar',
+  audioOfflineNotice: 'Audio generated with Offline Voice engine (add Gemini key for neural voice).',
 };
 
 const zh: Translations = {
@@ -1325,6 +1382,25 @@ const zh: Translations = {
   statsVoxCount: 'VOX 语音',
   statsPodCount: '播客脚本',
   statsExportCsv: '导出 CSV',
+  voxTeleprompterBtn: '提词器',
+  voxTeleprompterTitle: '实时提词器',
+  voxTeleprompterMirror: '镜像',
+  voxTeleprompterSpeed: '滚动速度',
+  voxTeleprompterSize: '字号',
+  voxExportSrt: '导出 .SRT',
+  voxCopyClean: '纯净复制',
+  voxCopiedClean: '已复制无标记纯净文稿。',
+  voxSrtExported: '已下载 .SRT 字幕文件。',
+  voxPackAll: '全部',
+  voxPackClassic: '经典包',
+  voxPackNew: '全新内容包',
+  voxPackNewBadge: '新',
+  viewportExitDesktop: '返回桌面端',
+  viewportIpad: 'iPad / 平板',
+  podSendToVox: '发送至 VOX 录音室',
+  podSentToVoxMsg: '文稿已载入 VOX 录音室，可直接进行母带制作。',
+  audioSeekAria: '可交互音频播放进度条',
+  audioOfflineNotice: '已使用离线语音引擎生成母带（添加 Gemini Key 可启用神经网络拟真语音）。',
 };
 
 export const I18N: Record<Language, Translations> = { es, en, zh };

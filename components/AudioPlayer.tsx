@@ -143,6 +143,48 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({ buffer, context, t, onHaptic 
     startFromOffset(0);
   };
 
+  const handleSeek = (e: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>) => {
+    if (!buffer || !context) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+    const clickX = Math.max(0, Math.min(rect.width, clientX - rect.left));
+    const ratio = clickX / rect.width;
+    const seekTime = ratio * buffer.duration;
+    onHaptic();
+    if (isPlaying) {
+      stopPlayback(false);
+      startFromOffset(seekTime);
+    } else {
+      offsetRef.current = seekTime;
+      setProgress(ratio * 100);
+    }
+  };
+
+  const handleKeyDownSeek = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!buffer || !context) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const delta = e.key === 'ArrowRight' ? 3 : -3;
+      const cur = isPlaying ? context.currentTime - startTimeRef.current + offsetRef.current : offsetRef.current;
+      const target = Math.max(0, Math.min(buffer.duration, cur + delta));
+      onHaptic();
+      if (isPlaying) {
+        stopPlayback(false);
+        startFromOffset(target);
+      } else {
+        offsetRef.current = target;
+        setProgress((target / buffer.duration) * 100);
+      }
+    }
+  };
+
+  const currentSecs = isPlaying && context
+    ? Math.min(buffer?.duration || 0, context.currentTime - startTimeRef.current + offsetRef.current)
+    : offsetRef.current;
+  const currentFormatted = `${Math.floor(currentSecs / 60)}:${Math.floor(currentSecs % 60).toString().padStart(2, '0')}`;
+  const totalFormatted = buffer ? `${Math.floor(buffer.duration / 60)}:${Math.floor(buffer.duration % 60).toString().padStart(2, '0')}` : '0:00';
+
   const handleToggleMute = () => {
     onHaptic();
     setIsMuted((prev) => !prev);
@@ -185,22 +227,34 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({ buffer, context, t, onHaptic 
               <h4 className="text-sm font-bold truncate">{t.generatedAudio}</h4>
             </div>
             <span className="text-xs font-mono studio-muted tabular-nums shrink-0">
-              {buffer.duration.toFixed(2)}s
+              <strong className="studio-accent-text">{currentFormatted}</strong> / {totalFormatted}
             </span>
           </div>
 
-          <div className="relative h-12 flex items-center gap-[2px]">
-            {bars.map((heightPct, i) => (
-              <div
-                key={i}
-                className={`flex-1 rounded-full transition-colors duration-150 ${
-                  progress > (i / bars.length) * 100
-                    ? 'studio-accent-bg'
-                    : 'bg-slate-600/40'
-                }`}
-                style={{ height: `${heightPct}%` }}
-              />
-            ))}
+          <div
+            role="slider"
+            tabIndex={0}
+            aria-label={t.audioSeekAria}
+            aria-valuemin={0}
+            aria-valuemax={buffer.duration}
+            aria-valuenow={currentSecs}
+            onClick={handleSeek}
+            onKeyDown={handleKeyDownSeek}
+            title={t.audioSeekAria}
+            className="relative h-12 flex items-center gap-[2px] cursor-pointer group select-none py-1 rounded-xl transition-all hover:bg-white/5"
+          >
+            {bars.map((heightPct, i) => {
+              const active = progress > (i / bars.length) * 100;
+              return (
+                <div
+                  key={i}
+                  className={`flex-1 rounded-full transition-all duration-150 group-hover:opacity-90 ${
+                    active ? 'studio-accent-bg' : 'bg-slate-600/40'
+                  }`}
+                  style={{ height: `${heightPct}%` }}
+                />
+              );
+            })}
           </div>
         </div>
 
