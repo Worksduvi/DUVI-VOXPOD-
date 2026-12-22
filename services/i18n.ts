@@ -228,6 +228,12 @@ export interface Translations {
   languageSwitchAria: string;
   darkModeToggleAria: string;
   onlineTooltip: string;
+  viewportLabel: string;
+  viewportDesktop: string;
+  viewportTablet: string;
+  viewportMobile: string;
+  orientationLandscape: string;
+  orientationPortrait: string;
 
   // Emotion Display Labels
   emotionNeutral: string;
@@ -556,6 +562,12 @@ const es: Translations = {
   languageSwitchAria: 'Cambiar idioma',
   darkModeToggleAria: 'Cambiar modo oscuro o claro',
   onlineTooltip: 'Conectado · Persistencia local activa',
+  viewportLabel: 'Vista',
+  viewportDesktop: 'Escritorio',
+  viewportTablet: 'Tablet',
+  viewportMobile: 'Móvil',
+  orientationLandscape: 'Horizontal',
+  orientationPortrait: 'Vertical',
 
   emotionNeutral: 'Neutral',
   emotionHappy: 'Alegre',
@@ -876,6 +888,12 @@ const en: Translations = {
   languageSwitchAria: 'Switch language',
   darkModeToggleAria: 'Toggle dark or light mode',
   onlineTooltip: 'Connected · Local persistence active',
+  viewportLabel: 'Viewport',
+  viewportDesktop: 'Desktop',
+  viewportTablet: 'Tablet',
+  viewportMobile: 'Mobile',
+  orientationLandscape: 'Landscape',
+  orientationPortrait: 'Portrait',
 
   emotionNeutral: 'Neutral',
   emotionHappy: 'Cheerful',
@@ -1196,6 +1214,12 @@ const zh: Translations = {
   languageSwitchAria: '切换语言',
   darkModeToggleAria: '切换深色或浅色模式',
   onlineTooltip: '已连接 · 本地持久化运行中',
+  viewportLabel: '视图模式',
+  viewportDesktop: '桌面端',
+  viewportTablet: '平板端',
+  viewportMobile: '手机端',
+  orientationLandscape: '横屏',
+  orientationPortrait: '竖屏',
 
   emotionNeutral: '中性',
   emotionHappy: '欢快',

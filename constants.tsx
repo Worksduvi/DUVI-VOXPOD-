@@ -215,6 +215,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   localEndpointOllama: 'http://localhost:11434',
   localEndpointLmStudio: 'http://localhost:1234',
   activeLocalModel: '',
+  viewportMode: 'desktop',
+  landscapeMode: false,
 };
 
 export const HF_COMPATIBLE_MODELS: LocalHfModelCatalogItem[] = [

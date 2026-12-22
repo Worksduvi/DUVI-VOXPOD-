@@ -30,6 +30,7 @@ import {
   PodcastFormatId,
   ThemeId,
   ToastMessage,
+  ViewportMode,
   Voice,
 } from './types';
 import {
@@ -526,19 +527,49 @@ const App: React.FC = () => {
     return <SplashScreen onDone={() => {}} />;
   }
 
+  const activeViewport: ViewportMode = settings.viewportMode || 'desktop';
+  const isLandscape = Boolean(settings.landscapeMode);
+
+  const frameClass =
+    activeViewport === 'mobile'
+      ? isLandscape
+        ? 'w-full max-w-[740px] h-[min(412px,calc(100vh-1.5rem))] rounded-[2rem] border border-white/20 shadow-2xl mx-auto my-auto transform-gpu'
+        : 'w-full max-w-[400px] h-[min(844px,calc(100vh-1.5rem))] rounded-[2.25rem] border border-white/20 shadow-2xl mx-auto my-auto transform-gpu'
+      : activeViewport === 'tablet'
+        ? isLandscape
+          ? 'w-full max-w-[1024px] h-[min(700px,calc(100vh-1.5rem))] rounded-[1.75rem] border border-white/20 shadow-2xl mx-auto my-auto transform-gpu'
+          : 'w-full max-w-[768px] h-[min(960px,calc(100vh-1.5rem))] rounded-[1.75rem] border border-white/20 shadow-2xl mx-auto my-auto transform-gpu'
+        : 'w-full h-screen';
+
   return (
-    <div className="h-screen flex flex-col overflow-hidden studio-root relative selection:bg-violet-500/30">
+    <div className="h-screen w-full flex items-center justify-center overflow-hidden studio-root relative selection:bg-violet-500/30">
       <AmbientWaveBackdrop />
       {showSplash && <SplashScreen onDone={() => setShowSplash(false)} />}
 
+      <div
+        data-viewport={activeViewport}
+        data-orientation={isLandscape ? 'landscape' : 'portrait'}
+        className={`studio-viewport-frame flex flex-col overflow-hidden relative z-10 transition-all duration-300 ${frameClass}`}
+      >
       <TopBar
         t={t}
         darkMode={settings.darkMode}
         theme={settings.theme}
         language={settings.language}
+        viewportMode={activeViewport}
+        landscapeMode={isLandscape}
         onToggleDarkMode={() => handleUpdateSettings({ darkMode: !settings.darkMode })}
         onChangeTheme={(nextTheme: ThemeId) => handleUpdateSettings({ theme: nextTheme })}
         onChangeLanguage={(lang: Language) => handleUpdateSettings({ language: lang })}
+        onChangeViewportMode={(mode: ViewportMode) =>
+          handleUpdateSettings({
+            viewportMode: mode,
+            landscapeMode: mode === 'desktop' ? false : settings.landscapeMode,
+          })
+        }
+        onToggleLandscape={() =>
+          handleUpdateSettings({ landscapeMode: !settings.landscapeMode })
+        }
         onHaptic={() => triggerHaptic()}
       />
 
@@ -822,6 +853,7 @@ const App: React.FC = () => {
       <LegalModal mode={legalModal} t={t} onClose={() => setLegalModal(null)} />
       <OfflineIndicator t={t} />
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+      </div>
     </div>
   );
 };

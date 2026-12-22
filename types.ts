@@ -25,6 +25,7 @@ export type ThemeId =
   | 'aurora'
   | 'sunset';
 export type HapticSoundId = 1 | 2 | 3;
+export type ViewportMode = 'desktop' | 'tablet' | 'mobile';
 
 export type ApiProviderId =
   | 'gemini'
@@ -133,6 +134,8 @@ export interface AppSettings {
   localEndpointOllama: string;
   localEndpointLmStudio: string;
   activeLocalModel: string;
+  viewportMode: ViewportMode;
+  landscapeMode: boolean;
 }
 
 export interface LocalHfModelCatalogItem {

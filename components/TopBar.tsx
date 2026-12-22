@@ -1,29 +1,37 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Globe,
+  Monitor,
   Moon,
   Palette,
   Pause,
   Play,
   RotateCcw,
+  RotateCw,
   ShieldCheck,
+  Smartphone,
   Sun,
+  Tablet,
   WifiOff,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import PWAInstallButton from './PWAInstallButton';
 import { playPomodoroChime } from '../services/sound';
 import { Translations } from '../services/i18n';
-import { Language, ThemeId } from '../types';
+import { Language, ThemeId, ViewportMode } from '../types';
 
 interface TopBarProps {
   t: Translations;
   darkMode: boolean;
   theme: ThemeId;
   language: Language;
+  viewportMode: ViewportMode;
+  landscapeMode: boolean;
   onToggleDarkMode: () => void;
   onChangeTheme: (theme: ThemeId) => void;
   onChangeLanguage: (lang: Language) => void;
+  onChangeViewportMode: (mode: ViewportMode) => void;
+  onToggleLandscape: () => void;
   onHaptic: () => void;
 }
 
@@ -49,21 +57,27 @@ const TopBar: React.FC<TopBarProps> = ({
   darkMode,
   theme,
   language,
+  viewportMode,
+  landscapeMode,
   onToggleDarkMode,
   onChangeTheme,
   onChangeLanguage,
+  onChangeViewportMode,
+  onToggleLandscape,
   onHaptic,
 }) => {
   const [timeLeft, setTimeLeft] = useState(25 * 60);
   const [isRunning, setIsRunning] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+  const [viewportMenuOpen, setViewportMenuOpen] = useState(false);
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
   const timerRef = useRef<number | null>(null);
   const langMenuRef = useRef<HTMLDivElement | null>(null);
   const themeMenuRef = useRef<HTMLDivElement | null>(null);
+  const viewportMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
@@ -77,7 +91,7 @@ const TopBar: React.FC<TopBarProps> = ({
   }, []);
 
   useEffect(() => {
-    if (!langMenuOpen && !themeMenuOpen) return;
+    if (!langMenuOpen && !themeMenuOpen && !viewportMenuOpen) return;
     const handleOutside = (event: MouseEvent) => {
       if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
         setLangMenuOpen(false);
@@ -85,10 +99,13 @@ const TopBar: React.FC<TopBarProps> = ({
       if (themeMenuRef.current && !themeMenuRef.current.contains(event.target as Node)) {
         setThemeMenuOpen(false);
       }
+      if (viewportMenuRef.current && !viewportMenuRef.current.contains(event.target as Node)) {
+        setViewportMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
-  }, [langMenuOpen, themeMenuOpen]);
+  }, [langMenuOpen, themeMenuOpen, viewportMenuOpen]);
 
   useEffect(() => {
     if (isRunning && timeLeft > 0) {
@@ -125,6 +142,19 @@ const TopBar: React.FC<TopBarProps> = ({
   };
 
   const activeLang = LANG_OPTIONS.find((l) => l.id === language) || LANG_OPTIONS[0];
+
+  const ViewportIcon =
+    viewportMode === 'mobile' ? Smartphone : viewportMode === 'tablet' ? Tablet : Monitor;
+
+  const viewportOptions: Array<{
+    id: ViewportMode;
+    label: string;
+    icon: React.ComponentType<{ size?: number }>;
+  }> = [
+    { id: 'desktop', label: t.viewportDesktop, icon: Monitor },
+    { id: 'tablet', label: t.viewportTablet, icon: Tablet },
+    { id: 'mobile', label: t.viewportMobile, icon: Smartphone },
+  ];
 
   const themeOptions: Array<{ id: ThemeId; label: string }> = [
     { id: 'indigo', label: t.themeIndigo },
@@ -210,12 +240,84 @@ const TopBar: React.FC<TopBarProps> = ({
           </button>
         </div>
 
+        {/* Viewport Mode Switcher (Mobile / Tablet / Desktop + Horizontal) */}
+        <div className="relative shrink-0" ref={viewportMenuRef}>
+          <button
+            type="button"
+            onClick={() => {
+              onHaptic();
+              setThemeMenuOpen(false);
+              setLangMenuOpen(false);
+              setViewportMenuOpen((prev) => !prev);
+            }}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl studio-soft text-[11px] font-bold hover:opacity-100 transition-opacity whitespace-nowrap ${
+              viewportMode !== 'desktop' ? 'studio-accent-soft studio-accent-text' : ''
+            }`}
+            aria-label={t.viewportLabel}
+            aria-expanded={viewportMenuOpen}
+            title={t.viewportLabel}
+          >
+            <ViewportIcon size={15} className="studio-accent-text" />
+          </button>
+
+          {viewportMenuOpen && (
+            <div
+              className="absolute right-0 mt-2 w-44 rounded-2xl switch-menu-60 shadow-xl p-1.5 z-[70] space-y-1"
+              role="menu"
+            >
+              {viewportOptions.map((opt) => {
+                const Icon = opt.icon;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      onHaptic();
+                      onChangeViewportMode(opt.id);
+                      setViewportMenuOpen(false);
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2.5 transition-colors ${
+                      viewportMode === opt.id ? 'studio-accent-bg' : 'hover:bg-white/10'
+                    }`}
+                  >
+                    <Icon size={14} />
+                    <span className="truncate">{opt.label}</span>
+                  </button>
+                );
+              })}
+              {viewportMode !== 'desktop' && (
+                <div className="border-t border-white/10 pt-1 mt-1">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      onHaptic();
+                      onToggleLandscape();
+                      setViewportMenuOpen(false);
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2.5 transition-colors ${
+                      landscapeMode ? 'studio-accent-soft studio-accent-text' : 'hover:bg-white/10'
+                    }`}
+                  >
+                    <RotateCw size={14} />
+                    <span className="truncate">
+                      {landscapeMode ? t.orientationPortrait : t.orientationLandscape}
+                    </span>
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
         {/* Theme Switcher button next to Pomodoro */}
         <div className="relative shrink-0" ref={themeMenuRef}>
           <button
             type="button"
             onClick={() => {
               onHaptic();
+              setViewportMenuOpen(false);
               setLangMenuOpen(false);
               setThemeMenuOpen((prev) => !prev);
             }}
@@ -283,6 +385,7 @@ const TopBar: React.FC<TopBarProps> = ({
             type="button"
             onClick={() => {
               onHaptic();
+              setViewportMenuOpen(false);
               setThemeMenuOpen(false);
               setLangMenuOpen((prev) => !prev);
             }}

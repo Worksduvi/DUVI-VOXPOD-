@@ -38,3 +38,9 @@
 - **Selector de temas en TopBar y 2 temas nuevos (`types.ts`, `index.css`, `services/i18n.ts`, `components/TopBar.tsx`, `components/SettingsPanel.tsx`, `App.tsx`):** Añadidos `aurora` (Aurora Neón 3D) y `sunset` (Ocaso Solar 3D) — total 8 temas — con botón selector junto al Pomodoro.
 - **Menús tipo switch al 60% (`index.css`, `components/TopBar.tsx`, `components/SettingsPanel.tsx`):** Clase `.switch-menu-60` aplicada a menús desplegables de tema/idioma y barra de sub-pestañas de Ajustes (mantiene `.bottom-nav-60` en móvil).
 
+## 8. Modos Responsive/Horizontal, Ecualizador Vinilo 3D & +15% Transparencia
+- **Selector Mobile / Tablet / Escritorio + Horizontal (`types.ts`, `constants.tsx`, `services/i18n.ts`, `components/TopBar.tsx`, `App.tsx`, `index.css`):** Botón en TopBar persistido en `AppSettings` (`viewportMode`, `landscapeMode`) con marco adaptable y estilos para modo horizontal real y simulado.
+- **Ecualizador degradado interactivo (`components/HeaderBanner.tsx`, `services/sound.ts`, `index.css`):** Barras con degradados multicolor, disolución radial y ondas tipo pisadas sobre agua al tocar/hacer clic, más síntesis Web Audio 3D de disco de vinilo con eco estéreo expansivo (`playVinylRippleSound`).
+- **Transparencia extra (`index.css`):** Reducción adicional de ~15% en opacidad de paneles, elevación, menús switch y navegación inferior (`blur(8px)`) para resaltar el fondo dinámico.
+
+

@@ -136,6 +136,8 @@ export const generatePodcast = async (
       localEndpointOllama: 'http://localhost:11434',
       localEndpointLmStudio: 'http://localhost:1234',
       activeLocalModel: '',
+      viewportMode: 'desktop',
+      landscapeMode: false,
     },
     [],
     { useSearch: true }

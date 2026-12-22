@@ -63,6 +63,138 @@ export function playPomodoroChime(): void {
   }
 }
 
+export function playVinylRippleSound(pan = 0): void {
+  try {
+    const ctx = createAudioContext();
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    const now = ctx.currentTime;
+    const clampedPan = Math.max(-0.85, Math.min(0.85, pan));
+
+    // Warm master lowpass to emulate smooth vinyl warmth
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.32, now);
+    const vinylLP = ctx.createBiquadFilter();
+    vinylLP.type = 'lowpass';
+    vinylLP.frequency.setValueAtTime(2200, now);
+    vinylLP.frequency.exponentialRampToValueAtTime(720, now + 2.4);
+    vinylLP.Q.value = 0.7;
+
+    // 3D spatial panning node
+    const panner = typeof ctx.createStereoPanner === 'function' ? ctx.createStereoPanner() : null;
+    if (panner) {
+      panner.pan.setValueAtTime(clampedPan, now);
+      vinylLP.connect(panner);
+      panner.connect(masterGain);
+    } else {
+      vinylLP.connect(masterGain);
+    }
+    masterGain.connect(ctx.destination);
+
+    // Expanding dual-tap stereo echo with warm damping
+    const delayL = ctx.createDelay(1.0);
+    const delayR = ctx.createDelay(1.0);
+    delayL.delayTime.value = 0.24;
+    delayR.delayTime.value = 0.34;
+
+    const fbL = ctx.createGain();
+    const fbR = ctx.createGain();
+    fbL.gain.value = 0.42;
+    fbR.gain.value = 0.38;
+
+    const echoFilterL = ctx.createBiquadFilter();
+    const echoFilterR = ctx.createBiquadFilter();
+    echoFilterL.type = 'lowpass';
+    echoFilterR.type = 'lowpass';
+    echoFilterL.frequency.value = 1500;
+    echoFilterR.frequency.value = 1200;
+
+    const wetGain = ctx.createGain();
+    wetGain.gain.setValueAtTime(0.48, now);
+
+    const panEchoL = typeof ctx.createStereoPanner === 'function' ? ctx.createStereoPanner() : null;
+    const panEchoR = typeof ctx.createStereoPanner === 'function' ? ctx.createStereoPanner() : null;
+
+    vinylLP.connect(delayL);
+    vinylLP.connect(delayR);
+
+    delayL.connect(echoFilterL);
+    echoFilterL.connect(fbL);
+    fbL.connect(delayR);
+
+    delayR.connect(echoFilterR);
+    echoFilterR.connect(fbR);
+    fbR.connect(delayL);
+
+    if (panEchoL && panEchoR) {
+      panEchoL.pan.value = -0.7;
+      panEchoR.pan.value = 0.7;
+      echoFilterL.connect(panEchoL);
+      echoFilterR.connect(panEchoR);
+      panEchoL.connect(wetGain);
+      panEchoR.connect(wetGain);
+    } else {
+      echoFilterL.connect(wetGain);
+      echoFilterR.connect(wetGain);
+    }
+    wetGain.connect(masterGain);
+
+    // Soft vinyl harmonic resonance (water-drop fundamental + warm fifth)
+    const baseFreq = 261.63 * (1 + clampedPan * 0.14);
+    const voices: Array<{ freq: number; type: OscillatorType; peak: number; dur: number }> = [
+      { freq: baseFreq, type: 'sine', peak: 0.20, dur: 0.95 },
+      { freq: baseFreq * 1.498, type: 'triangle', peak: 0.08, dur: 0.78 },
+      { freq: baseFreq * 2.0, type: 'sine', peak: 0.05, dur: 0.65 },
+    ];
+
+    voices.forEach((v, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = v.type;
+      osc.frequency.setValueAtTime(v.freq * 1.035, now);
+      osc.frequency.exponentialRampToValueAtTime(v.freq * 0.985, now + v.dur);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(v.peak, now + 0.03 + idx * 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + v.dur);
+      osc.connect(gain);
+      gain.connect(vinylLP);
+      osc.start(now);
+      osc.stop(now + v.dur + 0.06);
+    });
+
+    // Subtle analog vinyl surface brush (soft short noise)
+    const dustLen = Math.floor(ctx.sampleRate * 0.22);
+    const dustBuffer = ctx.createBuffer(1, dustLen, ctx.sampleRate);
+    const dustData = dustBuffer.getChannelData(0);
+    for (let i = 0; i < dustLen; i++) {
+      const env = Math.sin((i / dustLen) * Math.PI);
+      const grain = Math.random() * 2 - 1;
+      const crackle = Math.random() > 0.992 ? (Math.random() * 2 - 1) * 1.8 : 0;
+      dustData[i] = (grain * 0.35 + crackle) * env * 0.08;
+    }
+    const dustSrc = ctx.createBufferSource();
+    dustSrc.buffer = dustBuffer;
+    const dustBP = ctx.createBiquadFilter();
+    dustBP.type = 'bandpass';
+    dustBP.frequency.value = 1900;
+    dustBP.Q.value = 1.1;
+    const dustGain = ctx.createGain();
+    dustGain.gain.setValueAtTime(0.35, now);
+    dustGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    dustSrc.connect(dustBP);
+    dustBP.connect(dustGain);
+    dustGain.connect(vinylLP);
+    dustSrc.start(now);
+
+    window.setTimeout(() => {
+      ctx.close().catch(() => {});
+    }, 3200);
+  } catch {
+    // Ignore safely if audio context is unavailable
+  }
+}
+
 interface AmbientChannel {
   gain: GainNode;
   stop: () => void;
